@@ -183,6 +183,46 @@ body {
 }
 
 .text-outline {
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.16);
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.22);
   color: transparent;
+}
+
+.text-outline-accent {
+  -webkit-text-stroke: 1px var(--mono-accent);
+  color: transparent;
+}
+
+.marquee-track-reverse {
+  display: flex;
+  width: max-content;
+  animation: marquee-reverse 38s linear infinite;
+}
+
+.marquee-track-reverse:hover {
+  animation-play-state: paused;
+}
+
+@keyframes marquee-reverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+/* Lenis smooth scroll helper classes */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Safe area bottom padding for mobile app tab dock */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }

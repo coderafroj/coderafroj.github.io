@@ -1,9 +1,10 @@
+import IntroSplash from "@/components/IntroSplash";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import Marquee from "@/components/Marquee";
 import StatsStrip from "@/components/StatsStrip";
-import CapabilitiesSection from "@/components/CapabilitiesSection";
 import ProjectsSection from "@/components/ProjectsSection";
+import CapabilitiesSection from "@/components/CapabilitiesSection";
 import JourneySection from "@/components/JourneySection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
@@ -15,6 +16,7 @@ import { SiteDataProvider } from "@/context/SiteDataContext";
 export default function Home() {
   return (
     <SiteDataProvider>
+      <IntroSplash />
       <Starfield />
       <ScrollProgress />
       <Navbar />
@@ -22,8 +24,8 @@ export default function Home() {
         <Hero />
         <Marquee />
         <StatsStrip />
-        <CapabilitiesSection />
         <ProjectsSection />
+        <CapabilitiesSection />
         <JourneySection />
         <ContactSection />
       </main>

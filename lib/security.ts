@@ -55,9 +55,14 @@ export const projectInputSchema = z.object({
 export const contactPayloadSchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(100),
   email: z.string().trim().email("Please enter a valid email address.").max(160),
+  phone: z.string().trim().max(30).optional().default(""),
+  brandName: z.string().trim().max(120).optional().default(""),
   service: z.string().trim().max(80).optional().default("General Inquiry"),
+  goal: z.string().trim().max(120).optional().default("Not specified"),
+  timeline: z.string().trim().max(80).optional().default("Flexible"),
   budget: z.string().trim().max(60).optional().default("Not specified"),
-  message: z.string().trim().min(10, "Message must be at least 10 characters.").max(3000),
+  extras: z.array(z.string().trim().max(60)).max(10).optional().default([]),
+  message: z.string().trim().min(5, "Please add a short note about your project.").max(3000),
   // Honeypot field: real users leave this blank; bots fill it.
   website: z.string().max(200).optional().default(""),
 });

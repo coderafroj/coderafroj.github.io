@@ -3,15 +3,15 @@ import {
   Bricolage_Grotesque,
   Inter,
   JetBrains_Mono,
-  Syne,
-  Permanent_Marker,
   Playfair_Display,
-  Silkscreen,
-  UnifrakturMaguntia,
 } from "next/font/google";
 import "./globals.css";
 import CustomCursor from "@/components/CustomCursor";
+import LenisProvider from "@/components/LenisProvider";
+import PerimeterFrame from "@/components/PerimeterFrame";
+import MobileAppBar from "@/components/MobileAppBar";
 
+// Lean 4-font stack for crisp editorial hierarchy + fast initial page load.
 const bricolage = Bricolage_Grotesque({
   variable: "--font-bricolage",
   subsets: ["latin"],
@@ -30,35 +30,11 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500", "600"],
 });
 
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["700", "800"],
-});
-
-const permanentMarker = Permanent_Marker({
-  variable: "--font-marker",
-  subsets: ["latin"],
-  weight: ["400"],
-});
-
 const playfair = Playfair_Display({
   variable: "--font-playfair",
   subsets: ["latin"],
-  style: ["normal", "italic"],
-  weight: ["700", "800"],
-});
-
-const silkscreen = Silkscreen({
-  variable: "--font-pixel",
-  subsets: ["latin"],
-  weight: ["400", "700"],
-});
-
-const gothic = UnifrakturMaguntia({
-  variable: "--font-gothic",
-  subsets: ["latin"],
-  weight: ["400"],
+  style: ["italic"],
+  weight: ["600"],
 });
 
 const SITE_URL = "https://coderafroj.me";
@@ -66,27 +42,37 @@ const SITE_URL = "https://coderafroj.me";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Codarafroj — Web Development, SEO, Google & Meta Ads",
+    default: "Codarafroj — Next.js Web Developer, SEO Expert, Google & Meta Ads",
     template: "%s | Codarafroj",
   },
   description:
-    "Codarafroj (Afroj Ahmad) builds high-speed Next.js websites, custom admin panels, AI automation tools, and runs ROI-focused SEO, Google Ads, Meta Ads, and digital marketing.",
+    "Hire Codarafroj (Afroj Ahmad) for custom Next.js websites, e-commerce stores, admin panels, technical SEO, Google Ads & Meta Ads lead generation in Bareilly, India & worldwide.",
   keywords: [
     "Codarafroj",
     "codarafroj",
     "Afroj Ahmad",
     "Next.js developer India",
-    "full stack web developer",
-    "website development and SEO",
-    "digital marketing expert India",
-    "SEO specialist",
-    "Google Ads management",
-    "Meta Ads expert",
-    "Facebook Instagram ads",
+    "hire Next.js developer",
+    "full stack web developer India",
+    "website developer in Bareilly",
+    "web designer Bareilly UP",
+    "SEO expert India",
+    "SEO expert in Bareilly UP",
+    "technical SEO optimization services",
+    "local SEO expert Bareilly",
+    "Google Ads specialist India",
+    "Google Ads management Bareilly",
+    "Meta Ads agency for lead generation",
+    "Facebook Instagram ads expert",
+    "performance marketing freelancer India",
+    "digital marketing freelancer Bareilly",
+    "web development and digital marketing",
     "custom admin panel developer",
-    "e-commerce website developer",
-    "AI automation tools",
-    "self taught developer portfolio",
+    "e-commerce website developer India",
+    "high converting landing page designer",
+    "AI automation tools developer",
+    "ByteCore Computer Centre developer",
+    "Codarafroj Play O Level quiz",
     "coderafroj.me",
   ],
   authors: [{ name: "Codarafroj", url: SITE_URL }],
@@ -101,13 +87,13 @@ export const metadata: Metadata = {
     siteName: "Codarafroj",
     title: "Codarafroj — Web Development, SEO, Google & Meta Ads",
     description:
-      "Websites that rank, ads that convert, systems that scale. Full-stack Next.js engineering + digital growth by Afroj Ahmad.",
+      "Websites & apps built to stand out. Technical SEO, Google Ads & Meta Ads engineered for real leads by Afroj Ahmad.",
   },
   twitter: {
     card: "summary_large_image",
     title: "Codarafroj — Web Development, SEO, Google & Meta Ads",
     description:
-      "Websites that rank, ads that convert, systems that scale. Full-stack Next.js engineering + digital growth.",
+      "Custom Next.js websites, encrypted admin panels, technical SEO, Google Ads & Meta Ads.",
     creator: "@codarafroj",
   },
   robots: {
@@ -135,13 +121,19 @@ const jsonLd = {
       name: "Afroj Ahmad",
       alternateName: "Codarafroj",
       url: SITE_URL,
-      jobTitle: "Full-Stack Developer & Digital Growth Specialist",
-      description:
-        "100% self-taught developer building Next.js web apps, custom admin panels, AI tools, and running SEO, Google Ads, and Meta Ads campaigns.",
+      jobTitle: "Full-Stack Web Developer, SEO & Paid Ads Specialist",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Bareilly",
+        addressRegion: "Uttar Pradesh",
+        addressCountry: "IN",
+      },
       sameAs: [
         "https://github.com/coderafroj",
         "https://www.linkedin.com/in/afroj-ahmad-6a626729a",
         "https://x.com/codarafroj",
+        "https://bytecores.in",
+        "https://play.coderafroj.me",
       ],
       knowsAbout: [
         "Next.js",
@@ -149,11 +141,12 @@ const jsonLd = {
         "TypeScript",
         "Python",
         "Technical SEO",
+        "Local SEO",
         "Google Ads",
         "Meta Ads",
-        "Digital Marketing",
+        "Performance Marketing",
         "Conversion Rate Optimization",
-        "AI Automation",
+        "Custom Admin Panels",
       ],
     },
     {
@@ -162,38 +155,17 @@ const jsonLd = {
       name: "Codarafroj Digital Studio",
       url: SITE_URL,
       provider: { "@id": `${SITE_URL}/#person` },
-      areaServed: "Worldwide",
+      areaServed: ["Bareilly", "Uttar Pradesh", "India", "Worldwide"],
       serviceType: [
-        "Web Application Development",
-        "Search Engine Optimization (SEO)",
-        "Google Ads Management",
-        "Meta Ads Management",
-        "Digital Marketing",
-        "Custom Admin Panel Development",
+        "Next.js Web Development",
+        "Full-Stack Web Applications",
+        "E-Commerce Store Development",
+        "Technical SEO & Local Search Ranking",
+        "Google Ads & PPC Management",
+        "Meta Ads (Facebook & Instagram)",
+        "Custom Admin CMS Panels",
         "AI Automation",
       ],
-      hasOfferCatalog: {
-        "@type": "OfferCatalog",
-        name: "Engineering & Growth Services",
-        itemListElement: [
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Next.js Websites & Web Applications" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Technical SEO & Search Ranking" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Google & Meta Paid Advertising" },
-          },
-          {
-            "@type": "Offer",
-            itemOffered: { "@type": "Service", name: "Custom CMS & Admin Panels" },
-          },
-        ],
-      },
     },
   ],
 };
@@ -207,11 +179,7 @@ export default function RootLayout({
     bricolage.variable,
     inter.variable,
     jetbrainsMono.variable,
-    syne.variable,
-    permanentMarker.variable,
     playfair.variable,
-    silkscreen.variable,
-    gothic.variable,
   ].join(" ");
 
   return (
@@ -225,7 +193,9 @@ export default function RootLayout({
       <body className={`${fontClasses} antialiased bg-bg text-fg overflow-x-clip`}>
         <div className="grain-bg" aria-hidden />
         <CustomCursor />
-        {children}
+        <PerimeterFrame />
+        <LenisProvider>{children}</LenisProvider>
+        <MobileAppBar />
       </body>
     </html>
   );

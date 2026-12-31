@@ -23,7 +23,7 @@ export default function BackToTop() {
           exit={{ opacity: 0, scale: 0.85, y: 10 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
-          className="fixed bottom-6 right-6 z-40 w-11 h-11 flex items-center justify-center border border-border bg-bg/90 backdrop-blur text-fg accent-hover"
+          className="fixed bottom-24 md:bottom-6 right-4 md:right-6 z-40 w-11 h-11 rounded-full flex items-center justify-center border border-border bg-bg/90 backdrop-blur text-fg accent-hover"
         >
           <ArrowUp size={18} />
         </motion.button>

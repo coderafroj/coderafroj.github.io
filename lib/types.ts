@@ -146,13 +146,22 @@ export interface SiteConfig {
   updatedAt?: number;
 }
 
+export type OrderStatus = "new" | "review" | "active" | "completed";
+
 export interface InquiryItem {
   id: string;
+  orderCode: string;
   name: string;
   email: string;
+  phone: string;
+  brandName: string;
   service: string;
+  goal: string;
+  timeline: string;
   budget: string;
+  extras: string[];
   message: string;
+  status: OrderStatus;
   encrypted: boolean;
   read: boolean;
   createdAt: number;

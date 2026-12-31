@@ -32,7 +32,7 @@ const TABS: { id: TabId; label: string; icon: React.ComponentType<{ size?: numbe
   { id: "content", label: "Brand & Hero", icon: Type },
   { id: "services", label: "Services & Stats", icon: Layers },
   { id: "seo", label: "Journey & SEO", icon: Globe },
-  { id: "inbox", label: "Encrypted Inbox", icon: ShieldCheck },
+  { id: "inbox", label: "Orders & Leads", icon: ShieldCheck },
 ];
 
 export default function DashboardPage() {

@@ -1,67 +1,68 @@
 import type { Project } from "./types";
 
-// Fallback builds shown before Firestore has live documents (or when Firebase
-// env vars aren't configured yet). Replace/manage everything from /admin/dashboard.
-// imageUrl left blank gracefully renders the editorial monochrome poster frame.
+// Authentic flagship projects built by Codarafroj.
+// Local screenshots in /public/projects/ are captured from live deployments.
+// Any live projects added in /admin/dashboard automatically override/extend these.
 
 export const seedProjects: Project[] = [
   {
-    id: "seed-blinkit-ai",
-    title: "Blinkit Clone & AI Engine",
+    id: "flagship-bytecores",
+    title: "ByteCore Computer Centre",
     description:
-      "A high-speed commerce architecture pairing a clean storefront with Python-driven AI automation, smart search, and seamless cart-to-order flow.",
-    tags: ["Next.js", "Python", "AI Automation"],
-    category: "Web + AI",
-    imageUrl: "",
+      "Full web platform & student portal gateway for an offline coding lab and IT institute in Bareilly (Nariyawal & Thiriya). Features animated SSH terminal hero, live batch urgency funnel, searchable graduates directory, fee/syllabus explorer, and CoderAfroj Arena integration.",
+    tags: ["Next.js", "Portal System", "SEO", "Conversion Funnel"],
+    category: "Live Platform",
+    imageUrl: "/projects/bytecores.png",
+    liveUrl: "https://bytecores.in",
     sourceUrl: "https://github.com/coderafroj",
     featured: true,
     order: 0,
-    createdAt: 1735600000000,
-    forSale: true,
-    price: "Starts at ₹7,999",
+    createdAt: 1735680000000,
+    forSale: false,
   },
   {
-    id: "seed-evigo",
-    title: "Evigo.in",
+    id: "flagship-play-codarafroj",
+    title: "Codarafroj Play",
     description:
-      "Full-stack web platform demonstrating structured routing, SQL-backed data management, SEO-clean layout, and responsive performance.",
-    tags: ["MERN Stack", "SQL", "SEO"],
-    category: "Full-Stack",
-    imageUrl: "",
+      "Free interactive MCQ practice, exam-readiness tracker, and live multiplayer quiz platform built for NIELIT O Level (371 free questions across 4 papers) and CCC exams — complete with shuffled timers, anti-cheat protections, cross-device progress sync, and AI quiz creation.",
+    tags: ["Next.js", "Realtime Quiz", "AI Quizzes", "Firebase"],
+    category: "Live Web App",
+    imageUrl: "/projects/play-codarafroj.png",
+    liveUrl: "https://play.coderafroj.me",
     sourceUrl: "https://github.com/coderafroj",
-    featured: false,
+    featured: true,
     order: 1,
-    createdAt: 1735500000000,
+    createdAt: 1735650000000,
     forSale: false,
   },
   {
     id: "seed-growth-landing",
     title: "Ad-Ready Lead Funnel System",
     description:
-      "Conversion-focused landing architecture wired for Google Ads, Meta Pixel events, encrypted lead capture, and instant admin inbox management.",
-    tags: ["Meta Ads", "Google Ads", "CRO"],
-    category: "Growth System",
+      "High-converting landing architecture pre-wired for Google Ads, Meta Pixel events, encrypted AES-256-GCM lead capture, and instant admin inbox management — built to turn ad spend into real leads.",
+    tags: ["Meta Ads", "Google Ads", "CRO", "Encrypted Inbox"],
+    category: "Growth Build",
     imageUrl: "",
     sourceUrl: "https://github.com/coderafroj",
     featured: false,
     order: 2,
-    createdAt: 1735400000000,
+    createdAt: 1735550000000,
     forSale: true,
     price: "₹4,999",
   },
   {
-    id: "seed-profile-card",
-    title: "Interactive Profile System",
+    id: "seed-blinkit-ai",
+    title: "Commerce & AI Automation Engine",
     description:
-      "Ultra-light interactive digital identity component built with pure HTML, CSS, and vanilla JS — zero heavy framework overhead.",
-    tags: ["HTML", "CSS", "JavaScript"],
-    category: "UI Build",
-    imageUrl: "https://i.postimg.cc/C5txzdTX/Screenshot-20250518-194303-3.png",
+      "Modern storefront architecture pairing fast responsive UI with Python-driven AI automation, smart search, and streamlined order flow.",
+    tags: ["Next.js", "Python", "AI Tools"],
+    category: "Web + AI",
+    imageUrl: "",
     sourceUrl: "https://github.com/coderafroj",
     featured: false,
     order: 3,
-    createdAt: 1735300000000,
+    createdAt: 1735500000000,
     forSale: true,
-    price: "₹1,499",
+    price: "Starts at ₹7,999",
   },
 ];

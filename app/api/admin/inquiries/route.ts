@@ -3,11 +3,12 @@ import { z } from "zod";
 import { verifyAdminRequest, checkRateLimit, getClientIp } from "@/lib/serverAuth";
 import { getAdminDb, isAdminConfigured } from "@/lib/firebaseAdmin";
 import { decryptText } from "@/lib/crypto";
-import type { InquiryItem } from "@/lib/types";
+import type { InquiryItem, OrderStatus } from "@/lib/types";
 
 const patchSchema = z.object({
   id: z.string().min(1).max(120),
-  read: z.boolean(),
+  read: z.boolean().optional(),
+  status: z.enum(["new", "review", "active", "completed"]).optional(),
 });
 
 const deleteSchema = z.object({
@@ -21,6 +22,25 @@ function safeDecrypt(value: unknown, fallback = ""): string {
   } catch {
     return "[Unable to decrypt — check ENCRYPTION_KEY]";
   }
+}
+
+function safeExtras(value: unknown): string[] {
+  const raw = safeDecrypt(value, "");
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed.filter((x) => typeof x === "string") : [];
+  } catch {
+    return raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
+  }
+}
+
+function safeStatus(value: unknown): OrderStatus {
+  if (value === "review" || value === "active" || value === "completed") return value;
+  return "new";
 }
 
 export async function GET(req: NextRequest) {
@@ -42,18 +62,25 @@ export async function GET(req: NextRequest) {
     const snapshot = await getAdminDb()
       .collection("inquiries")
       .orderBy("createdAt", "desc")
-      .limit(100)
+      .limit(150)
       .get();
 
     const inquiries: InquiryItem[] = snapshot.docs.map((doc) => {
       const data = doc.data();
       return {
         id: doc.id,
+        orderCode: typeof data.orderCode === "string" ? data.orderCode : `CA-${doc.id.slice(0, 6).toUpperCase()}`,
         name: safeDecrypt(data.name, "Unknown"),
         email: safeDecrypt(data.email, ""),
+        phone: safeDecrypt(data.phone, ""),
+        brandName: safeDecrypt(data.brandName, ""),
         service: safeDecrypt(data.service, "General"),
+        goal: safeDecrypt(data.goal, "Not specified"),
+        timeline: safeDecrypt(data.timeline, "Flexible"),
         budget: safeDecrypt(data.budget, "Not specified"),
+        extras: safeExtras(data.extras),
         message: safeDecrypt(data.message, ""),
+        status: safeStatus(data.status),
         encrypted: Boolean(data.encrypted),
         read: Boolean(data.read),
         createdAt: typeof data.createdAt === "number" ? data.createdAt : 0,
@@ -62,8 +89,8 @@ export async function GET(req: NextRequest) {
 
     return NextResponse.json({ inquiries });
   } catch (err) {
-    console.error("Failed to fetch inquiries:", err);
-    return NextResponse.json({ error: "Could not load inquiries." }, { status: 500 });
+    console.error("Failed to fetch orders:", err);
+    return NextResponse.json({ error: "Could not load orders." }, { status: 500 });
   }
 }
 
@@ -76,14 +103,20 @@ export async function PATCH(req: NextRequest) {
   if (!parsed.success) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
+
+  const updateData: Record<string, unknown> = {};
+  if (typeof parsed.data.read === "boolean") updateData.read = parsed.data.read;
+  if (parsed.data.status) updateData.status = parsed.data.status;
+  if (Object.keys(updateData).length === 0) {
+    return NextResponse.json({ error: "Nothing to update." }, { status: 400 });
+  }
+
   try {
-    await getAdminDb().collection("inquiries").doc(parsed.data.id).update({
-      read: parsed.data.read,
-    });
+    await getAdminDb().collection("inquiries").doc(parsed.data.id).update(updateData);
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("Failed to update inquiry:", err);
-    return NextResponse.json({ error: "Could not update inquiry." }, { status: 500 });
+    console.error("Failed to update order:", err);
+    return NextResponse.json({ error: "Could not update order." }, { status: 500 });
   }
 }
 
@@ -100,7 +133,7 @@ export async function DELETE(req: NextRequest) {
     await getAdminDb().collection("inquiries").doc(parsed.data.id).delete();
     return NextResponse.json({ ok: true });
   } catch (err) {
-    console.error("Failed to delete inquiry:", err);
-    return NextResponse.json({ error: "Could not delete inquiry." }, { status: 500 });
+    console.error("Failed to delete order:", err);
+    return NextResponse.json({ error: "Could not delete order." }, { status: 500 });
   }
 }
