@@ -80,17 +80,20 @@ export default function AdminLoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center px-5">
       <div className="card-frame p-8 w-full max-w-sm">
-        <div className="flex items-center gap-2 mb-6 text-fg">
-          <Lock size={18} />
-          <span className="font-mono text-xs uppercase tracking-widest">Admin Access</span>
+        <div className="flex items-center gap-2 mb-6 text-accent">
+          <Lock size={16} />
+          <span className="font-mono text-[11px] uppercase tracking-[0.22em]">Protected Control Panel</span>
         </div>
-        <h1 className="font-display font-bold text-2xl text-fg mb-6">Codarafroj Control Panel</h1>
+        <h1 className="font-display font-bold text-2xl text-fg mb-2">Codarafroj Studio</h1>
+        <p className="font-mono text-[11px] text-muted mb-6">
+          Verified admin access only. Manage projects, site copy, ads/SEO, and encrypted leads.
+        </p>
 
         <button
           type="button"
           onClick={handleGoogleSignIn}
           disabled={googleSubmitting}
-          className="w-full flex items-center justify-center gap-2 py-3 border border-border hover:border-fg transition-colors text-sm font-semibold mb-5 disabled:opacity-60"
+          className="w-full flex items-center justify-center gap-2 py-3 border border-border hover:border-accent hover:text-accent transition-colors text-xs font-mono uppercase tracking-wider mb-5 disabled:opacity-60"
         >
           <GoogleIcon />
           {googleSubmitting ? "Signing in…" : "Sign in with Google"}
@@ -109,7 +112,7 @@ export default function AdminLoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-transparent border border-border px-3 py-2.5 mb-4 text-sm focus:border-fg outline-none"
+            className="w-full bg-bg border border-border px-3 py-2.5 mb-4 text-sm focus:border-accent outline-none"
           />
 
           <label className="block font-mono text-xs text-muted uppercase mb-1">Password</label>
@@ -118,7 +121,7 @@ export default function AdminLoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-transparent border border-border px-3 py-2.5 mb-6 text-sm focus:border-fg outline-none"
+            className="w-full bg-bg border border-border px-3 py-2.5 mb-6 text-sm focus:border-accent outline-none"
           />
 
           {error && <p className="text-fg-dim text-xs font-mono mb-4">{error}</p>}
@@ -126,7 +129,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting}
-            className="w-full py-3 bg-fg text-bg font-semibold text-sm uppercase tracking-wide hover:bg-fg-dim transition-colors disabled:opacity-60"
+            className="w-full py-3 bg-accent text-accent-fg font-mono font-semibold text-xs uppercase tracking-[0.2em] hover:opacity-90 transition-opacity disabled:opacity-60"
           >
             {submitting ? "Signing in…" : "Sign In"}
           </button>

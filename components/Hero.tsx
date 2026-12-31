@@ -1,168 +1,145 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
-import { ArrowRight, Sparkles } from "lucide-react";
-import HeroVisual from "./HeroVisual";
-import OrbitingIcons from "./OrbitingIcons";
-
-const LINES = [
-  { prompt: "~$", text: "whoami" },
-  { prompt: ">", text: "afroj_ahmad — codarafroj" },
-  { prompt: "~$", text: "cat mission.txt" },
-  { prompt: ">", text: "no coaching. no bootcamp. docs + trial + error." },
-  { prompt: "~$", text: "ls ./capable_of" },
-  { prompt: ">", text: "web apps · admin systems · AI tools · APIs", highlight: true },
-];
-
-const BUILDS = ["Web Apps", "Admin Systems", "AI Tools", "E-commerce", "APIs", "Automation"];
+import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import WordmarkFlip from "./WordmarkFlip";
+import { useSiteData } from "@/context/SiteDataContext";
+import { safeHref } from "@/lib/security";
 
 export default function Hero() {
+  const { config } = useSiteData();
+  const { brand, hero } = config;
+  const lines = hero.terminalLines;
+
   const [lineIndex, setLineIndex] = useState(0);
   const [charIndex, setCharIndex] = useState(0);
   const [done, setDone] = useState(false);
 
-  const { scrollY } = useScroll();
-  const yParallax = useTransform(scrollY, [0, 1000], [0, 400]);
-  const opacityParallax = useTransform(scrollY, [0, 500], [1, 0]);
-
   useEffect(() => {
-    if (lineIndex >= LINES.length) {
-      const t = setTimeout(() => setDone(true), 300);
+    if (lines.length === 0) return;
+    if (lineIndex >= lines.length) {
+      const t = setTimeout(() => setDone(true), 250);
       return () => clearTimeout(t);
     }
-    const current = LINES[lineIndex].text;
+    const current = lines[lineIndex]?.text || "";
     if (charIndex < current.length) {
-      const t = setTimeout(() => setCharIndex((c) => c + 1), 20);
+      const t = setTimeout(() => setCharIndex((c) => c + 1), 18);
       return () => clearTimeout(t);
     }
     const t = setTimeout(() => {
       setLineIndex((l) => l + 1);
       setCharIndex(0);
-    }, 240);
+    }, 200);
     return () => clearTimeout(t);
-  }, [lineIndex, charIndex]);
+  }, [lineIndex, charIndex, lines]);
 
   return (
-    <header
-      id="home"
-      className="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden"
-    >
-      {/* Animated node network — a living, moving graphic instead of a flat background */}
-      <HeroVisual />
+    <header id="home" className="relative pt-24 pb-12 md:pt-28 md:pb-16 overflow-x-clip">
+      <div className="max-w-[1440px] mx-auto px-5 md:px-8">
+        {/* Top editorial status strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 mb-10 md:mb-14">
+          <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-[11px] tracking-[0.2em] uppercase border border-border px-3 py-1.5 text-fg-dim">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
+            {hero.availabilityBadge}
+          </div>
+          <span className="font-mono text-[10px] tracking-[0.22em] uppercase text-muted">
+            {brand.creatorsLabel}
+          </span>
+        </div>
 
-      {/* Oversized outlined word — pure typographic background element with scroll parallax */}
-      <motion.div 
-        style={{ y: yParallax, opacity: opacityParallax }}
-        className="absolute inset-0 flex items-center justify-center pointer-events-none select-none overflow-hidden"
-      >
-        <span className="font-display font-extrabold text-outline text-[22vw] leading-none whitespace-nowrap">
-          CODE
-        </span>
-      </motion.div>
+        {/* Centerpiece anoma.ly-inspired cycling wordmark */}
+        <div className="py-8 md:py-16 border-b border-border">
+          <WordmarkFlip
+            text={brand.name}
+            enabled={brand.flipEnabled}
+            intervalMs={brand.flipIntervalMs}
+          />
+          <p className="mt-6 text-center font-mono text-[11px] md:text-xs tracking-[0.22em] uppercase text-muted max-w-2xl mx-auto">
+            {brand.tagline}
+          </p>
+        </div>
 
-      <div className="relative max-w-6xl mx-auto px-5 md:px-8 w-full">
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          className="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase border border-border px-3 py-1.5 mb-8"
-        >
-          <span className="w-1.5 h-1.5 rounded-full bg-fg animate-pulse" />
-          Open for freelance work
-        </motion.div>
-
-        <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-16 items-start">
-          <div>
-            <motion.h1
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.7, delay: 0.05, ease: [0.16, 1, 0.3, 1] }}
-              className="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl leading-[0.98] tracking-tight text-fg mb-8"
-            >
-              I build software
+        {/* Tight editorial heading + right-aligned positioning copy */}
+        <div className="grid lg:grid-cols-[1.25fr_0.75fr] gap-10 lg:gap-12 pt-10 md:pt-14 items-end">
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+          >
+            <h1 className="font-display font-bold text-[clamp(2.4rem,5.8vw,5.4rem)] leading-[0.94] tracking-[-0.05em] text-fg mb-7">
+              {hero.headlineLine1}
               <br />
-              that <span className="italic font-light">actually</span>
+              <span className="italic font-light text-accent">{hero.headlineAccent}</span>
               <br />
-              ships.
-            </motion.h1>
+              {hero.headlineLine2}
+            </h1>
 
-            <motion.p
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-fg-dim text-base md:text-lg max-w-lg mb-6 leading-relaxed"
-            >
-              I&apos;m <strong className="text-fg">Afroj Ahmad</strong> — known online as{" "}
-              <strong className="text-fg">Codarafroj</strong>. A 100% self-taught developer
-              currently pursuing my <strong className="text-fg">BCA</strong>, building full-stack
-              web apps, admin systems, and AI-integrated tools from the ground up — no coaching,
-              just documentation, repetition, and shipped code.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.28 }}
-              className="flex flex-wrap gap-2 mb-10"
-            >
-              {BUILDS.map((b) => (
+            <div className="flex flex-wrap gap-2 mb-8">
+              {hero.buildTags.map((tag) => (
                 <span
-                  key={b}
-                  className="font-mono text-[11px] uppercase tracking-wide border border-border px-3 py-1.5 text-fg-dim"
+                  key={tag}
+                  className="font-mono text-[10px] md:text-[11px] uppercase tracking-[0.14em] border border-border px-2.5 py-1.5 text-fg-dim"
                 >
-                  {b}
+                  {tag}
                 </span>
               ))}
-            </motion.div>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.35 }}
-              className="flex flex-wrap gap-4"
-            >
+            <div className="flex flex-wrap gap-3">
               <a
-                href="#work"
-                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-fg text-bg font-semibold text-sm uppercase tracking-wide hover:bg-fg-dim transition-colors"
+                href={safeHref(hero.primaryCtaHref, "#work")}
+                className="group inline-flex items-center gap-2 px-6 py-3.5 bg-accent text-accent-fg font-semibold text-xs font-mono uppercase tracking-[0.18em] hover:opacity-90 transition-opacity"
               >
-                View My Work
-                <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+                {hero.primaryCtaLabel}
+                <ArrowUpRight
+                  size={15}
+                  className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"
+                />
               </a>
               <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-6 py-3.5 border border-border text-fg font-semibold text-sm uppercase tracking-wide hover:border-fg transition-colors"
+                href={safeHref(hero.secondaryCtaHref, "#contact")}
+                className="inline-flex items-center gap-2 px-6 py-3.5 border border-border text-fg font-mono text-xs uppercase tracking-[0.18em] hover:border-accent hover:text-accent transition-colors"
               >
-                <Sparkles size={15} />
-                Start a Project
+                {hero.secondaryCtaLabel}
               </a>
-            </motion.div>
-          </div>
+            </div>
+          </motion.div>
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="w-full lg:mt-3"
+            transition={{ duration: 0.65, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+            className="space-y-6"
           >
-            <OrbitingIcons />
+            <p className="text-fg-dim text-sm md:text-base leading-relaxed border-l border-accent pl-4">
+              {hero.bio}
+            </p>
 
-            <div className="card-frame p-5 md:p-6 font-mono text-sm mt-6">
-              <div className="flex items-center gap-1.5 mb-4">
-                <span className="w-2.5 h-2.5 rounded-full border border-border-strong" />
-                <span className="w-2.5 h-2.5 rounded-full border border-border-strong" />
-                <span className="w-2.5 h-2.5 rounded-full border border-border-strong" />
-                <span className="ml-3 text-muted text-xs">terminal — codarafroj</span>
+            {/* Minimal Studio Terminal */}
+            <div className="border border-border bg-surface p-5 font-mono text-xs">
+              <div className="flex items-center justify-between mb-4 pb-3 border-b border-border">
+                <div className="flex items-center gap-1.5">
+                  <span className="w-2 h-2 rounded-full bg-accent" />
+                  <span className="w-2 h-2 rounded-full border border-border-strong" />
+                  <span className="w-2 h-2 rounded-full border border-border-strong" />
+                </div>
+                <span className="text-muted text-[10px] uppercase tracking-widest">
+                  {hero.terminalTitle}
+                </span>
               </div>
 
-              <div className="space-y-2 min-h-[150px]">
-                {LINES.slice(0, done ? LINES.length : lineIndex + 1).map((line, i) => {
+              <div className="space-y-1.5 min-h-[126px]">
+                {lines.slice(0, done ? lines.length : lineIndex + 1).map((line, i) => {
                   const isCurrent = i === lineIndex && !done;
-                  const text = isCurrent ? line.text.slice(0, charIndex) : line.text;
+                  const txt = isCurrent ? line.text.slice(0, charIndex) : line.text;
                   return (
-                    <div key={i} className={line.highlight ? "text-fg font-semibold" : "text-fg-dim"}>
+                    <div
+                      key={`${i}-${line.prompt}`}
+                      className={line.highlight ? "text-accent font-semibold" : "text-fg-dim"}
+                    >
                       <span className="text-muted mr-2">{line.prompt}</span>
-                      {text}
+                      {txt}
                       {isCurrent && <span className="caret" />}
                     </div>
                   );
@@ -170,19 +147,13 @@ export default function Hero() {
                 {done && <span className="caret" />}
               </div>
 
-              <div className="mt-6 pt-4 border-t border-border grid grid-cols-3 gap-2 text-center">
-                <div>
-                  <div className="font-display font-bold text-lg text-fg">4+</div>
-                  <div className="text-[10px] text-muted uppercase tracking-wide">Languages</div>
-                </div>
-                <div>
-                  <div className="font-display font-bold text-lg text-fg">100%</div>
-                  <div className="text-[10px] text-muted uppercase tracking-wide">Self-Taught</div>
-                </div>
-                <div>
-                  <div className="font-display font-bold text-lg text-fg">0</div>
-                  <div className="text-[10px] text-muted uppercase tracking-wide">Excuses</div>
-                </div>
+              <div className="mt-5 pt-4 border-t border-border grid grid-cols-3 gap-2 text-center">
+                {hero.miniStats.map((st) => (
+                  <div key={st.label}>
+                    <div className="font-display font-bold text-lg text-fg">{st.value}</div>
+                    <div className="text-[10px] text-muted uppercase tracking-wider">{st.label}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </motion.div>

@@ -12,9 +12,8 @@ interface Star {
 }
 
 /**
- * A lightweight canvas starfield — subtle, slow-twinkling white dots on the
- * black background. Fixed behind everything, never intercepts clicks.
- * Density scales with viewport area; respects reduced-motion by freezing.
+ * Lightweight canvas starfield fixed behind everything.
+ * Fixed resize transform bug by using setTransform(dpr, ...) instead of compounding scale().
  */
 export default function Starfield() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -33,23 +32,23 @@ export default function Starfield() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
     function resize() {
-      if (!canvas) return;
+      if (!canvas || !ctx) return;
       width = window.innerWidth;
       height = window.innerHeight;
       canvas.width = width * dpr;
       canvas.height = height * dpr;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
-      ctx?.scale(dpr, dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      const count = Math.min(Math.floor((width * height) / 9000), 220);
+      const count = Math.min(Math.floor((width * height) / 11000), 180);
       stars = Array.from({ length: count }, () => ({
         x: Math.random() * width,
         y: Math.random() * height,
         radius: Math.random() * 1.1 + 0.3,
-        baseAlpha: Math.random() * 0.5 + 0.25,
+        baseAlpha: Math.random() * 0.42 + 0.18,
         phase: Math.random() * Math.PI * 2,
-        speed: Math.random() * 0.6 + 0.2,
+        speed: Math.random() * 0.55 + 0.2,
       }));
     }
 

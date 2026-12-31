@@ -3,23 +3,26 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
+import { useSiteData } from "@/context/SiteDataContext";
 
 const LINKS = [
   { href: "#home", label: "Home", id: "home" },
+  { href: "#capabilities", label: "Services", id: "capabilities" },
   { href: "#work", label: "Work", id: "work" },
-  { href: "#capabilities", label: "Capabilities", id: "capabilities" },
-  { href: "#journey", label: "Journey", id: "journey" },
+  { href: "#journey", label: "Story", id: "journey" },
   { href: "#contact", label: "Contact", id: "contact" },
 ];
 
 export default function Navbar() {
+  const { config } = useSiteData();
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    window.addEventListener("scroll", onScroll);
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -45,24 +48,31 @@ export default function Navbar() {
 
   return (
     <nav
+      aria-label="Primary navigation"
       className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-300 ${
-        scrolled ? "bg-bg/85 backdrop-blur-md border-b border-border" : "bg-transparent"
+        scrolled ? "bg-bg/90 backdrop-blur-md border-b border-border" : "bg-transparent"
       }`}
     >
-      <div className="max-w-6xl mx-auto px-5 md:px-8 flex items-center justify-between h-16">
-        <a href="#home" className="font-display font-bold text-lg tracking-tight text-fg">
-          CODARAFROJ
+      <div className="max-w-[1440px] mx-auto px-5 md:px-8 flex items-center justify-between h-16">
+        <a
+          href="#home"
+          className="inline-flex items-center gap-2 font-display font-extrabold text-sm tracking-[0.12em] uppercase text-fg"
+        >
+          <span className="w-2 h-2 bg-accent" aria-hidden />
+          {config.brand.name}
         </a>
 
         <button
-          aria-label="Toggle menu"
-          className="md:hidden text-fg"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          className="md:hidden text-fg p-1"
           onClick={() => setOpen((o) => !o)}
         >
           {open ? <X size={22} /> : <Menu size={22} />}
         </button>
 
-        <div className="hidden md:flex items-center gap-1 font-mono text-xs uppercase tracking-widest">
+        <div className="hidden md:flex items-center gap-1 font-mono text-[11px] uppercase tracking-[0.18em]">
           {LINKS.map((link) => {
             const isActive = active === link.id;
             return (
@@ -77,8 +87,8 @@ export default function Navbar() {
                 {isActive && (
                   <motion.span
                     layoutId="nav-active-underline"
-                    className="absolute left-3 right-3 -bottom-0.5 h-px bg-fg"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute left-3 right-3 bottom-0 h-[1px] bg-accent"
+                    transition={{ type: "spring", stiffness: 380, damping: 32 }}
                   />
                 )}
               </a>
@@ -86,7 +96,7 @@ export default function Navbar() {
           })}
           <a
             href="#contact"
-            className="ml-4 px-4 py-2 bg-fg text-bg font-semibold hover:bg-fg-dim transition-colors"
+            className="ml-4 px-4 py-2 bg-accent text-accent-fg font-semibold hover:opacity-90 transition-opacity"
           >
             Hire Me
           </a>
@@ -99,20 +109,27 @@ export default function Navbar() {
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="md:hidden bg-surface border-t border-border overflow-hidden"
+            transition={{ duration: 0.22 }}
+            className="md:hidden bg-bg border-t border-b border-border overflow-hidden"
           >
-            <div className="px-5 py-4 flex flex-col gap-4 font-mono text-sm uppercase tracking-widest">
+            <div className="px-5 py-5 flex flex-col gap-4 font-mono text-xs uppercase tracking-[0.2em]">
               {LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setOpen(false)}
-                  className={active === link.id ? "text-fg" : "text-muted hover:text-fg-dim transition-colors"}
+                  className={active === link.id ? "text-accent" : "text-fg-dim hover:text-fg"}
                 >
                   {link.label}
                 </a>
               ))}
+              <a
+                href="#contact"
+                onClick={() => setOpen(false)}
+                className="mt-2 inline-flex justify-center py-3 bg-accent text-accent-fg font-semibold"
+              >
+                Hire Me
+              </a>
             </div>
           </motion.div>
         )}
