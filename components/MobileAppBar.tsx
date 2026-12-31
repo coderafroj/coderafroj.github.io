@@ -44,7 +44,7 @@ export default function MobileAppBar() {
     return () => observer.disconnect();
   }, [pathname]);
 
-  if (pathname.startsWith("/admin")) return null;
+  if (pathname.startsWith("/admin") || pathname.startsWith("/book")) return null;
 
   return (
     <nav
@@ -59,6 +59,7 @@ export default function MobileAppBar() {
             <Link
               key={tab.href}
               href={tab.href}
+              aria-current={isActive ? "page" : undefined}
               onClick={() => {
                 if (tab.href.startsWith("/#")) {
                   setActiveSection(tab.href.slice(2));

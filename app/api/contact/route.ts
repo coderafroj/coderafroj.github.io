@@ -4,6 +4,11 @@ import { contactPayloadSchema } from "@/lib/security";
 import { checkRateLimit, getClientIp } from "@/lib/serverAuth";
 import { encryptText, isEncryptionConfigured } from "@/lib/crypto";
 import { getAdminDb, isAdminConfigured } from "@/lib/firebaseAdmin";
+import {
+  formatOrderTelegramMessage,
+  isTelegramConfigured,
+  sendTelegramMessage,
+} from "@/lib/telegram";
 
 // Public order & inquiry endpoint:
 // 1. Rate limited per IP + honeypot bot trap.
@@ -57,6 +62,7 @@ export async function POST(req: NextRequest) {
 
     const orderCode = makeOrderCode();
     let storedEncrypted = false;
+    let forwardedTelegram = false;
     let forwardedWebhook = false;
 
     if (isAdminConfigured() && isEncryptionConfigured()) {
@@ -85,6 +91,26 @@ export async function POST(req: NextRequest) {
       }
     }
 
+    if (isTelegramConfigured()) {
+      const tgResult = await sendTelegramMessage(
+        formatOrderTelegramMessage({
+          orderCode,
+          name,
+          email,
+          phone,
+          brandName,
+          service,
+          goal,
+          timeline,
+          budget,
+          extras,
+          message,
+          encrypted: storedEncrypted,
+        })
+      );
+      forwardedTelegram = tgResult.ok;
+    }
+
     const getformEndpoint = process.env.GETFORM_ENDPOINT?.trim() || "https://getform.io/f/bpjpkmzb";
     if (getformEndpoint && getformEndpoint.startsWith("https://")) {
       try {
@@ -111,7 +137,7 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    if (!storedEncrypted && !forwardedWebhook) {
+    if (!storedEncrypted && !forwardedTelegram && !forwardedWebhook) {
       return NextResponse.json(
         { error: "Unable to submit right now. Please email codarafroj@gmail.com directly." },
         { status: 502 }
@@ -122,6 +148,7 @@ export async function POST(req: NextRequest) {
       ok: true,
       orderCode,
       encrypted: storedEncrypted,
+      telegramSent: forwardedTelegram,
     });
   } catch (err) {
     console.error("Contact/Order route error:", err);

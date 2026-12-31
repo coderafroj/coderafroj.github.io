@@ -1,32 +1,36 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   CODARAFROJ — Editorial Monochrome Studio (anoma.ly-inspired)
-   Pure black canvas, hairline 1px dividers, animated multi-font wordmark,
-   and 1 restrained primary accent (acid-lime #e9ff4f or pure monochrome,
-   live-switchable from the Admin Panel via data-accent).
+   CODARAFROJ — Executive Monochrome Studio
+   Deep obsidian charcoal (#09090b), hairline zinc dividers, crisp ivory
+   typography, and optional warm champagne sand accent via data-accent.
    ========================================================================== */
 
 :root {
-  --mono-bg: #050505;
-  --mono-surface: rgba(12, 12, 12, 0.72);
-  --mono-surface-raised: rgba(20, 20, 20, 0.9);
-  --mono-border: rgba(255, 255, 255, 0.14);
-  --mono-border-strong: rgba(255, 255, 255, 0.3);
-  --mono-fg: #f7f7f5;
-  --mono-fg-dim: #b4b4b0;
-  --mono-muted: #787872;
-  --mono-accent: #e9ff4f;
-  --mono-accent-fg: #050505;
+  --mono-bg: #09090b;
+  --mono-surface: rgba(17, 17, 20, 0.78);
+  --mono-surface-raised: rgba(24, 24, 28, 0.92);
+  --mono-border: rgba(255, 255, 255, 0.09);
+  --mono-border-strong: rgba(255, 255, 255, 0.2);
+  --mono-fg: #f4f4f5;
+  --mono-fg-dim: #a1a1aa;
+  --mono-muted: #71717a;
+  --mono-accent: #f4f4f5;
+  --mono-accent-fg: #09090b;
 
   --font-display: var(--font-bricolage);
   --font-body: var(--font-inter);
   --font-mono: var(--font-jetbrains);
 }
 
+html[data-accent="lime"] {
+  --mono-accent: #d4c5a9;
+  --mono-accent-fg: #09090b;
+}
+
 html[data-accent="mono"] {
-  --mono-accent: #f7f7f5;
-  --mono-accent-fg: #050505;
+  --mono-accent: #f4f4f5;
+  --mono-accent-fg: #09090b;
 }
 
 @theme inline {

@@ -10,6 +10,7 @@ import CustomCursor from "@/components/CustomCursor";
 import LenisProvider from "@/components/LenisProvider";
 import PerimeterFrame from "@/components/PerimeterFrame";
 import MobileAppBar from "@/components/MobileAppBar";
+import VisitorPing from "@/components/VisitorPing";
 
 // Lean 4-font stack for crisp editorial hierarchy + fast initial page load.
 const bricolage = Bricolage_Grotesque({
@@ -183,7 +184,7 @@ export default function RootLayout({
   ].join(" ");
 
   return (
-    <html lang="en" data-accent="lime">
+    <html lang="en" data-accent="mono">
       <head>
         <script
           type="application/ld+json"
@@ -196,6 +197,7 @@ export default function RootLayout({
         <PerimeterFrame />
         <LenisProvider>{children}</LenisProvider>
         <MobileAppBar />
+        <VisitorPing />
       </body>
     </html>
   );

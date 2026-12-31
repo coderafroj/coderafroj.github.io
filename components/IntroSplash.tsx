@@ -65,21 +65,13 @@ export default function IntroSplash() {
           aria-live="polite"
           aria-label="Codarafroj Studio introduction"
         >
-          {/* Rich drifting gradient aurora backdrop */}
+          {/* Subtle studio light depth — clean, calm, architectural */}
           <div
             aria-hidden
-            className="pointer-events-none absolute -top-32 left-1/4 w-[55vw] h-[55vw] max-w-[680px] max-h-[680px] rounded-full blur-[130px] opacity-30"
+            className="pointer-events-none absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[70vw] max-w-[820px] h-[520px] rounded-full blur-[140px] opacity-25"
             style={{
               background:
-                "radial-gradient(circle, rgba(233,255,79,0.55) 0%, rgba(56,189,248,0.22) 50%, transparent 72%)",
-            }}
-          />
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -bottom-32 right-1/4 w-[50vw] h-[50vw] max-w-[620px] max-h-[620px] rounded-full blur-[130px] opacity-25"
-            style={{
-              background:
-                "radial-gradient(circle, rgba(52,211,153,0.45) 0%, rgba(99,102,241,0.28) 55%, transparent 72%)",
+                "radial-gradient(circle, rgba(255,255,255,0.22) 0%, rgba(161,161,170,0.08) 52%, transparent 72%)",
             }}
           />
 
@@ -93,8 +85,8 @@ export default function IntroSplash() {
                 transition={{ duration: 0.34, ease: [0.16, 1, 0.3, 1] }}
                 className={
                   step === 3
-                    ? "font-display font-extrabold text-[clamp(2.8rem,10vw,7.5rem)] tracking-[-0.05em] leading-none bg-gradient-to-r from-white via-[#e9ff4f] to-[#67e8f9] bg-clip-text text-transparent"
-                    : "font-display font-bold text-[clamp(2.4rem,8vw,5.5rem)] tracking-[-0.04em] leading-none text-white"
+                    ? "font-display font-extrabold text-[clamp(2.8rem,10vw,7.5rem)] tracking-[-0.05em] leading-none text-white"
+                    : "font-display font-bold text-[clamp(2.4rem,8vw,5.5rem)] tracking-[-0.04em] leading-none text-white/85"
                 }
               >
                 {WORDS[step]}
@@ -115,7 +107,7 @@ export default function IntroSplash() {
           <div className="absolute bottom-8 left-6 right-6 max-w-md mx-auto flex items-center gap-4">
             <div className="flex-1 h-px bg-white/15 overflow-hidden">
               <motion.div
-                className="h-full bg-gradient-to-r from-[#e9ff4f] to-[#67e8f9]"
+                className="h-full bg-white"
                 initial={{ width: "0%" }}
                 animate={{ width: `${((step + 1) / WORDS.length) * 100}%` }}
                 transition={{ duration: 0.45, ease: "easeOut" }}

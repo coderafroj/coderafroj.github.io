@@ -14,10 +14,10 @@ export default function OpenGraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#050505",
-          color: "#f7f7f5",
+          backgroundColor: "#09090b",
+          color: "#f4f4f5",
           padding: "64px",
-          border: "1px solid rgba(255,255,255,0.16)",
+          border: "1px solid rgba(255,255,255,0.12)",
         }}
       >
         <div
@@ -32,7 +32,7 @@ export default function OpenGraphImage() {
           }}
         >
           <span>CODARAFROJ STUDIO</span>
-          <span style={{ color: "#e9ff4f" }}>WEB · ADS · SEO</span>
+          <span style={{ color: "#a1a1aa" }}>WEB · SEO · ADS</span>
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

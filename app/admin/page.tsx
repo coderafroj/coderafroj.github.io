@@ -42,12 +42,27 @@ export default function AdminLoginPage() {
     if (!loading && user) router.replace("/admin/dashboard");
   }, [loading, user, router]);
 
+  async function notifyAdminLogin() {
+    try {
+      const { auth } = await import("@/lib/firebase");
+      const token = await auth?.currentUser?.getIdToken();
+      if (!token) return;
+      await fetch("/api/admin/notify-login", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+    } catch {
+      // Never block admin login if Telegram alert fails.
+    }
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
     setSubmitting(true);
     try {
       await login(email, password);
+      void notifyAdminLogin();
       router.replace("/admin/dashboard");
     } catch {
       setError("Invalid email or password.");
@@ -61,6 +76,7 @@ export default function AdminLoginPage() {
     setGoogleSubmitting(true);
     try {
       await loginWithGoogle();
+      void notifyAdminLogin();
       router.replace("/admin/dashboard");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Google sign-in failed.");

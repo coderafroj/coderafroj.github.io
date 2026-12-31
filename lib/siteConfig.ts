@@ -10,9 +10,9 @@ export const DEFAULT_SITE_CONFIG: SiteConfig = {
     name: "CODARAFROJ",
     shortMark: "CA",
     tagline: "WEB ENGINEERING, PAID ADS, SEO & DIGITAL GROWTH — BUILT FROM SCRATCH.",
-    flipEnabled: true,
+    flipEnabled: false,
     flipIntervalMs: 420,
-    accentPreset: "lime",
+    accentPreset: "mono",
     creatorsLabel: "CODARAFROJ STUDIO",
   },
   hero: {

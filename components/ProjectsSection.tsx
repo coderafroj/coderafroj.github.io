@@ -59,7 +59,7 @@ function FlagshipStage({
           <div className="flex flex-wrap items-center gap-2.5">
             <span
               className={`font-mono text-[10px] font-bold uppercase tracking-[0.22em] px-3 py-1 rounded-full ${
-                isCobalt ? "bg-[#0c1527] text-white" : "bg-[#e9ff4f] text-[#050505]"
+                isCobalt ? "bg-[#0c1527] text-white" : "bg-white text-[#09090b]"
               }`}
             >
               {String(index + 1).padStart(2, "0")} · {project.category || "Flagship"}
@@ -191,7 +191,7 @@ function FlagshipStage({
           {/* Floating quick badge */}
           <div
             className={`hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full font-mono text-[10px] font-bold uppercase tracking-wider shadow-lg absolute -bottom-4 left-6 ${
-              isCobalt ? "bg-[#0c1527] text-white" : "bg-[#e9ff4f] text-[#050505]"
+              isCobalt ? "bg-[#0c1527] text-white" : "bg-white text-[#09090b]"
             }`}
           >
             <Zap size={12} />

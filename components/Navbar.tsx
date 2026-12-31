@@ -68,7 +68,7 @@ export default function Navbar() {
             href="/"
             className="inline-flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-bg/75 backdrop-blur-xl border border-white/12 font-display font-extrabold text-xs tracking-[0.14em] uppercase text-fg hover:border-accent/60 transition-colors"
           >
-            <span className="w-2 h-2 rounded-full bg-accent animate-pulse" aria-hidden />
+            <span className="w-2 h-2 rounded-full bg-emerald-400" aria-hidden />
             {config.brand.name}
           </Link>
 

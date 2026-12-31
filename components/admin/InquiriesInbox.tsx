@@ -12,6 +12,7 @@ import {
   Clock,
   Target,
   Building2,
+  Send,
 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import type { InquiryItem, OrderStatus } from "@/lib/types";
@@ -29,7 +30,30 @@ export default function InquiriesInbox() {
   const [statusFilter, setStatusFilter] = useState<"all" | OrderStatus>("all");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [tgStatus, setTgStatus] = useState<string | null>(null);
+  const [testingTg, setTestingTg] = useState(false);
   const [busyId, setBusyId] = useState<string | null>(null);
+
+  async function testTelegram() {
+    if (!user) return;
+    setTestingTg(true);
+    setTgStatus(null);
+    setError(null);
+    try {
+      const token = await user.getIdToken();
+      const res = await fetch("/api/admin/telegram-test", {
+        method: "POST",
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "Telegram test failed.");
+      setTgStatus("Test message sent to your Telegram bot.");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Telegram test failed.");
+    } finally {
+      setTestingTg(false);
+    }
+  }
 
   const fetchInquiries = useCallback(async () => {
     if (!user) return;
@@ -149,14 +173,31 @@ export default function InquiriesInbox() {
             All /book project orders decrypted server-side via AES-256-GCM.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={fetchInquiries}
-          className="flex items-center gap-2 px-4 py-2 border border-border font-mono text-xs uppercase hover:border-accent transition-colors"
-        >
-          <RefreshCw size={13} className={loading ? "animate-spin" : ""} /> Refresh
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={testingTg}
+            onClick={testTelegram}
+            className="flex items-center gap-2 px-4 py-2 border border-border font-mono text-xs uppercase hover:border-accent transition-colors disabled:opacity-60"
+          >
+            {testingTg ? <Loader2 size={13} className="animate-spin" /> : <Send size={13} />}
+            Test Telegram
+          </button>
+          <button
+            type="button"
+            onClick={fetchInquiries}
+            className="flex items-center gap-2 px-4 py-2 border border-border font-mono text-xs uppercase hover:border-accent transition-colors"
+          >
+            <RefreshCw size={13} className={loading ? "animate-spin" : ""} /> Refresh
+          </button>
+        </div>
       </div>
+
+      {tgStatus && (
+        <div className="border border-accent/40 bg-surface p-3.5 font-mono text-xs text-accent">
+          {tgStatus}
+        </div>
+      )}
 
       {/* Status filter pills */}
       <div className="flex flex-wrap gap-2">

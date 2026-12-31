@@ -52,7 +52,7 @@ export default function ContactSection() {
             </span>
             <h2 className="font-display font-bold text-[clamp(2.4rem,5.4vw,4.8rem)] leading-[0.94] tracking-[-0.045em] text-fg mb-5">
               {contact.title}{" "}
-              <span className="bg-gradient-to-r from-[#e9ff4f] to-[#67e8f9] bg-clip-text text-transparent">
+              <span className="font-serif italic font-normal text-zinc-300">
                 {contact.titleAccent}
               </span>
             </h2>

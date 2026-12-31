@@ -121,8 +121,8 @@ export default function SiteContentManager({ config, saving, onSave }: Props) {
               }
               className="w-full bg-bg border border-border px-3 py-2 text-sm focus:border-accent outline-none"
             >
-              <option value="lime">Acid Lime (#e9ff4f) — anoma.ly</option>
-              <option value="mono">Pure Monochrome (#f7f7f5)</option>
+              <option value="mono">Executive Monochrome (#f4f4f5)</option>
+              <option value="lime">Warm Champagne Sand (#d4c5a9)</option>
             </select>
           </div>
         </div>
