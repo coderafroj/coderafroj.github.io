@@ -2,6 +2,8 @@ import type { NextRequest } from "next/server";
 import type { DecodedIdToken } from "firebase-admin/auth";
 import { getAdminAuth } from "./firebaseAdmin";
 
+export { checkRateLimit, getClientIp } from "./rateLimit";
+
 const DEFAULT_ADMIN_EMAILS = ["codarafroj@gmail.com"];
 
 function getAllowedAdminEmails(): Set<string> {
@@ -39,7 +41,7 @@ export async function verifyAdminRequest(req: NextRequest): Promise<AdminAuthRes
 
   let auth;
   try {
-    auth = getAdminAuth();
+    auth = await getAdminAuth();
   } catch (err) {
     console.error("Admin SDK configuration error:", err);
     return { ok: false, status: 503, error: "Server auth is not configured." };
@@ -64,45 +66,4 @@ export async function verifyAdminRequest(req: NextRequest): Promise<AdminAuthRes
   }
 
   return { ok: true, token: decoded };
-}
-
-// Lightweight in-memory sliding-window rate limiter.
-// Note: for multi-region serverless deploys, back this with Redis/Upstash.
-const rateBuckets = new Map<string, number[]>();
-
-export function getClientIp(req: NextRequest): string {
-  const forwarded = req.headers.get("x-forwarded-for");
-  if (forwarded) return forwarded.split(",")[0].trim();
-  return req.headers.get("x-real-ip") || "unknown";
-}
-
-export function checkRateLimit(
-  key: string,
-  maxRequests: number,
-  windowMs: number
-): { allowed: boolean; retryAfterSec: number } {
-  const now = Date.now();
-  const windowStart = now - windowMs;
-  const timestamps = (rateBuckets.get(key) || []).filter((t) => t > windowStart);
-
-  if (timestamps.length >= maxRequests) {
-    const oldest = timestamps[0] || now;
-    const retryAfterSec = Math.max(1, Math.ceil((oldest + windowMs - now) / 1000));
-    rateBuckets.set(key, timestamps);
-    return { allowed: false, retryAfterSec };
-  }
-
-  timestamps.push(now);
-  rateBuckets.set(key, timestamps);
-
-  // Keep memory bounded.
-  if (rateBuckets.size > 5000) {
-    for (const [k, vals] of rateBuckets.entries()) {
-      const fresh = vals.filter((t) => t > windowStart);
-      if (fresh.length === 0) rateBuckets.delete(k);
-      else rateBuckets.set(k, fresh);
-    }
-  }
-
-  return { allowed: true, retryAfterSec: 0 };
 }

@@ -1,9 +1,12 @@
 import { randomBytes } from "crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { contactPayloadSchema } from "@/lib/security";
-import { checkRateLimit, getClientIp } from "@/lib/serverAuth";
+import { checkRateLimit, getClientIp } from "@/lib/rateLimit";
 import { encryptText, isEncryptionConfigured } from "@/lib/crypto";
 import { getAdminDb, isAdminConfigured } from "@/lib/firebaseAdmin";
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
 import {
   formatOrderTelegramMessage,
   isTelegramConfigured,
@@ -67,7 +70,7 @@ export async function POST(req: NextRequest) {
 
     if (isAdminConfigured() && isEncryptionConfigured()) {
       try {
-        const db = getAdminDb();
+        const db = await getAdminDb();
         await db.collection("inquiries").add({
           orderCode,
           name: encryptText(name),
@@ -139,7 +142,7 @@ export async function POST(req: NextRequest) {
 
     if (!storedEncrypted && !forwardedTelegram && !forwardedWebhook) {
       return NextResponse.json(
-        { error: "Unable to submit right now. Please email codarafroj@gmail.com directly." },
+        { error: "Unable to deliver your order right now. Please try again in a moment." },
         { status: 502 }
       );
     }

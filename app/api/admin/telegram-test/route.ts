@@ -6,6 +6,9 @@ import {
   sendTelegramMessage,
 } from "@/lib/telegram";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   const ip = getClientIp(req);
   const rate = checkRateLimit(`tg-test:${ip}`, 5, 5 * 60 * 1000);

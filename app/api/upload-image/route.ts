@@ -15,6 +15,9 @@ import { sha256Hex } from "@/lib/crypto";
 // - Magic-byte raster image verification (blocks SVG/HTML XSS payloads)
 // - 5 MB size cap & non-guessable hashed filenames
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 export async function POST(req: NextRequest) {
   try {
     const ip = getClientIp(req);

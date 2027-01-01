@@ -141,7 +141,7 @@ function BookStudioInner() {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
-        setError(data.error || "Could not submit your order. Please try again.");
+        setError(data.error || `Server error (${res.status}). Please try again in a moment.`);
         return;
       }
       setOrderResult({
@@ -150,7 +150,7 @@ function BookStudioInner() {
         telegramSent: Boolean(data.telegramSent),
       });
     } catch {
-      setError("Network error — please try again or email codarafroj@gmail.com.");
+      setError("Could not reach the server. Please check your connection and try again.");
     } finally {
       setSubmitting(false);
     }

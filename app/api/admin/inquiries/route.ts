@@ -5,6 +5,9 @@ import { getAdminDb, isAdminConfigured } from "@/lib/firebaseAdmin";
 import { decryptText } from "@/lib/crypto";
 import type { InquiryItem, OrderStatus } from "@/lib/types";
 
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
 const patchSchema = z.object({
   id: z.string().min(1).max(120),
   read: z.boolean().optional(),
@@ -59,7 +62,8 @@ export async function GET(req: NextRequest) {
   }
 
   try {
-    const snapshot = await getAdminDb()
+    const db = await getAdminDb();
+    const snapshot = await db
       .collection("inquiries")
       .orderBy("createdAt", "desc")
       .limit(150)
@@ -112,7 +116,8 @@ export async function PATCH(req: NextRequest) {
   }
 
   try {
-    await getAdminDb().collection("inquiries").doc(parsed.data.id).update(updateData);
+    const db = await getAdminDb();
+    await db.collection("inquiries").doc(parsed.data.id).update(updateData);
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Failed to update order:", err);
@@ -130,7 +135,8 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Invalid request." }, { status: 400 });
   }
   try {
-    await getAdminDb().collection("inquiries").doc(parsed.data.id).delete();
+    const db = await getAdminDb();
+    await db.collection("inquiries").doc(parsed.data.id).delete();
     return NextResponse.json({ ok: true });
   } catch (err) {
     console.error("Failed to delete order:", err);

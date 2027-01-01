@@ -1,27 +1,32 @@
-// Server-only Firebase Admin SDK. Used to verify a logged-in admin's ID
-// token and to read/write private collections (such as encrypted contact
-// inquiries) strictly from server routes.
-//
-// Needs FIREBASE_ADMIN_PROJECT_ID, FIREBASE_ADMIN_CLIENT_EMAIL,
-// FIREBASE_ADMIN_PRIVATE_KEY in your server env (see .env.local.example).
+// Server-only Firebase Admin SDK — loaded dynamically on demand so routes
+// that don't need Admin (or run without Admin env vars set) NEVER crash at
+// cold-start in Vercel serverless functions.
 
-import { initializeApp, getApps, cert, type App } from "firebase-admin/app";
-import { getAuth, type Auth } from "firebase-admin/auth";
-import { getFirestore, type Firestore } from "firebase-admin/firestore";
+import type { App } from "firebase-admin/app";
+import type { Auth } from "firebase-admin/auth";
+import type { Firestore } from "firebase-admin/firestore";
 
-// Lazily initialized so `next build` never fails just because these env
-// vars aren't set yet in the build environment.
 let cachedApp: App | null = null;
 
-function getAdminApp(): App {
+export function isAdminConfigured(): boolean {
+  return Boolean(
+    process.env.FIREBASE_ADMIN_PROJECT_ID?.trim() &&
+      process.env.FIREBASE_ADMIN_CLIENT_EMAIL?.trim() &&
+      process.env.FIREBASE_ADMIN_PRIVATE_KEY?.trim()
+  );
+}
+
+async function getAdminApp(): Promise<App> {
   if (cachedApp) return cachedApp;
+
+  const { initializeApp, getApps, cert } = await import("firebase-admin/app");
   if (getApps().length) {
     cachedApp = getApps()[0];
     return cachedApp;
   }
 
-  const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID;
-  const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL;
+  const projectId = process.env.FIREBASE_ADMIN_PROJECT_ID?.trim();
+  const clientEmail = process.env.FIREBASE_ADMIN_CLIENT_EMAIL?.trim();
   const privateKey = process.env.FIREBASE_ADMIN_PRIVATE_KEY?.replace(/\\n/g, "\n");
 
   if (!projectId || !clientEmail || !privateKey) {
@@ -37,18 +42,18 @@ function getAdminApp(): App {
   return cachedApp;
 }
 
-export function isAdminConfigured(): boolean {
-  return Boolean(
-    process.env.FIREBASE_ADMIN_PROJECT_ID &&
-      process.env.FIREBASE_ADMIN_CLIENT_EMAIL &&
-      process.env.FIREBASE_ADMIN_PRIVATE_KEY
-  );
+export async function getAdminAuth(): Promise<Auth> {
+  const [{ getAuth }, app] = await Promise.all([
+    import("firebase-admin/auth"),
+    getAdminApp(),
+  ]);
+  return getAuth(app);
 }
 
-export function getAdminAuth(): Auth {
-  return getAuth(getAdminApp());
-}
-
-export function getAdminDb(): Firestore {
-  return getFirestore(getAdminApp());
+export async function getAdminDb(): Promise<Firestore> {
+  const [{ getFirestore }, app] = await Promise.all([
+    import("firebase-admin/firestore"),
+    getAdminApp(),
+  ]);
+  return getFirestore(app);
 }
